@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace CoiSA\Exception\Spl;
 
 use CoiSA\Exception\AbstractExceptionTestCase;
+use Exception;
 
 /**
  * Class RuntimeExceptionTest.
@@ -31,7 +32,7 @@ final class RuntimeExceptionTest extends AbstractExceptionTestCase
     public function testWrappingPreservesTheOriginalDiagnosticCode(): void
     {
         foreach ([0, 42, 'HY000', '23000'] as $code) {
-            $cause = new class($code) extends \Exception {
+            $cause = new class($code) extends Exception {
                 public function __construct($code)
                 {
                     parent::__construct('database error');
