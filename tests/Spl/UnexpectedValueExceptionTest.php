@@ -17,6 +17,10 @@ namespace CoiSA\Exception\Spl;
 
 use CoiSA\Exception\AbstractExceptionTestCase;
 
+interface DomainError
+{
+}
+
 /**
  * Class UnexpectedValueExceptionTest.
  *
@@ -27,6 +31,38 @@ use CoiSA\Exception\AbstractExceptionTestCase;
  */
 final class UnexpectedValueExceptionTest extends AbstractExceptionTestCase
 {
+    /**
+     * @covers ::create
+     * @covers ::createFromThrowable
+     * @covers ::throw
+     */
+    public function testInheritedFactoriesPreserveTheCalledClass(): void
+    {
+        $derived = new class extends UnexpectedValueException implements DomainError {
+        };
+        $previous = new \Exception('diagnostic', 42);
+        $exceptions = [
+            $derived::create('diagnostic', 42, $previous),
+            $derived::createFromThrowable($previous),
+        ];
+
+        try {
+            $derived::throw('diagnostic', 42, $previous);
+            self::fail('Expected the inherited helper to throw.');
+        } catch (UnexpectedValueException $exception) {
+            $exceptions[] = $exception;
+        }
+
+        foreach ($exceptions as $exception) {
+            self::assertSame(\get_class($derived), \get_class($exception));
+            self::assertInstanceOf(DomainError::class, $exception);
+            self::assertSame('diagnostic', $exception->getMessage());
+            self::assertSame(42, $exception->getCode());
+            self::assertSame($previous, $exception->getPrevious());
+        }
+        self::assertSame(UnexpectedValueException::class, \get_class(UnexpectedValueException::create('base')));
+    }
+
     public function getExceptionClass(): string
     {
         return UnexpectedValueException::class;

@@ -19,12 +19,12 @@ trait ExceptionTrait
 {
     public static function create(string $message, int $code = 0, \Throwable $previous = null): ExceptionInterface
     {
-        return new self($message, $code, $previous);
+        return new static($message, $code, $previous);
     }
 
     public static function createFromThrowable(\Throwable $throwable): ExceptionInterface
     {
-        return new self($throwable->getMessage(), $throwable->getCode(), $throwable);
+        return new static($throwable->getMessage(), $throwable->getCode(), $throwable);
     }
 
     public static function throw(string $message, int $code = 0, \Throwable $previous = null): void
