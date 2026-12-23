@@ -16,10 +16,7 @@ declare(strict_types=1);
 namespace CoiSA\Exception\Spl;
 
 use CoiSA\Exception\AbstractExceptionTestCase;
-
-interface DomainError
-{
-}
+use Exception;
 
 /**
  * Class UnexpectedValueExceptionTest.
@@ -40,7 +37,7 @@ final class UnexpectedValueExceptionTest extends AbstractExceptionTestCase
     {
         $derived = new class extends UnexpectedValueException implements DomainError {
         };
-        $previous = new \Exception('diagnostic', 42);
+        $previous = new Exception('diagnostic', 42);
         $exceptions = [
             $derived::create('diagnostic', 42, $previous),
             $derived::createFromThrowable($previous),
