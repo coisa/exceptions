@@ -24,7 +24,9 @@ trait ExceptionTrait
 
     public static function createFromThrowable(\Throwable $throwable): ExceptionInterface
     {
-        return new self($throwable->getMessage(), $throwable->getCode(), $throwable);
+        $code = $throwable->getCode();
+
+        return new self($throwable->getMessage(), \is_int($code) ? $code : 0, $throwable);
     }
 
     public static function throw(string $message, int $code = 0, \Throwable $previous = null): void
